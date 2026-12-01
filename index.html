@@ -399,14 +399,28 @@
     }
 
     /* Developer credit: "Developed by" in small caps, the name in Amiri (same font as the Arabic/Farsi text) */
+    /* Developer credit anchored right above the bottom of the arch */
     .dev-credit {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      text-align: center;
       font-family: 'Montserrat', sans-serif;
       font-size: 9px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold-dark);
-      opacity: 0.8;
-      margin-top: 22px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dev-credit.is-visible {
+      opacity: 0.85;
+      transform: translateY(0);
     }
     .dev-credit-start {
       position: absolute;
